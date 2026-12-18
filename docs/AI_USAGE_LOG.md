@@ -17,3 +17,9 @@ assisted, what they produced, any defects found and how those were verified.
 | Design planning | ChatGPT and DeepSeek proposed schema, roles, state machine | Plans disagreed on JWT vs sessions; sessions chosen | Reviewed against rubric and topic bank |
 
 Items marked "pending" are filled in once local builds and tests run.
+
+## Milestone 2
+
+| Module | AI assistance | Defects found / notes | Verification |
+| --- | --- | --- | --- |
+| Draw.io diagrams | Codex generated the six `.drawio` files from the agreed design | Layouts need a visual pass in draw.io | XML validated; visual review pending |

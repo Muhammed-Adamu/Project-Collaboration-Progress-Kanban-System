@@ -29,3 +29,22 @@
 **Next step**
 
 Review the foundation, run the builds locally, then Milestone 2 (design).
+
+## 2026-12-18 — Milestone 2: Design package (draw.io)
+
+**Work completed**
+
+- Produced six editable draw.io diagrams: system architecture, use case,
+  ER diagram, task state machine, development methodology and UI wireframes.
+- Documented the permission matrix and open design questions in
+  `docs/design/README.md`.
+- Added a reproducible generator at `tools/generate_diagrams.py`.
+
+**Verification**
+
+- All six `.drawio` files parsed as valid XML with the expected element counts.
+
+**Next step**
+
+Visual review of the diagrams in draw.io, then answer the three open design
+questions before finalizing the schema.
