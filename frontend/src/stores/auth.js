@@ -25,9 +25,7 @@ export const useAuthStore = defineStore('auth', {
       return user
     },
     async register(payload) {
-      const user = await authApi.register(payload)
-      this.user = user
-      return user
+      return await authApi.register(payload)
     },
     async logout() {
       try {

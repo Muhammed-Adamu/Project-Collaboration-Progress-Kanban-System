@@ -44,7 +44,7 @@ async function submit() {
   loading.value = true
   try {
     await auth.register({ ...form })
-    router.push('/')
+    router.push({ name: 'login' })
   } catch (err) {
     error.value = err.response?.data?.message || 'Registration failed'
   } finally {
