@@ -35,6 +35,15 @@ after the ER design review.
 
 - CSRF handling for session-based auth.
 - File storage directory layout and size/type validation rules.
-- Exact task state-transition permissions.
 - Deployment target (Railway is a candidate); revisit once the build is
   feature-complete and a public MySQL instance is available.
+
+## Resolved decisions
+
+- Roles are per-project via `project_members.project_role`.
+- Advisors are `project_members` rows with role `ADVISOR`; a project may have
+  several, added or removed only by the Team Leader.
+- Task flow is strict: To Do -> In Progress -> Completed, with no skips.
+- Team Leaders may update or complete any task in their project; Members may
+  update only tasks assigned to them.
+- Overdue is derived, never stored.

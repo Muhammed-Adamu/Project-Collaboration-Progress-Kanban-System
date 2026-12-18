@@ -23,7 +23,7 @@ repository root to regenerate them after editing the script.
 | Create / delete own project | Yes | No | No |
 | Manage members and roles | Yes | No | No |
 | Create / assign / delete task | Yes | No | No |
-| Update status of assigned task | Yes | Yes (own) | No |
+| Update task status | Yes (any task) | Yes (own tasks) | No |
 | Upload document | Yes | Yes | No |
 | Download document | Yes | Yes | Yes (advised projects) |
 | Leave feedback | No | No | Yes (advised projects) |
@@ -32,15 +32,21 @@ repository root to regenerate them after editing the script.
 ## Key decisions
 
 - Roles are per-project (`project_members.project_role`), not global.
-- `projects.advisor_id` is the authoritative advisor assignment; an
-  `ADVISOR` row in `project_members` keeps permission checks uniform.
+- Advisors are ordinary `project_members` rows with `project_role = ADVISOR`.
+  A project can have several advisors, but only the Team Leader adds or
+  removes them.
+- Task flow is strict: To Do -> In Progress -> Completed. A task cannot skip
+  In Progress. A Team Leader may complete any task in their project; a Member
+  may update only tasks assigned to them.
 - Overdue is derived (`status != COMPLETED AND due_date < now()`), never
   stored, so it cannot drift out of sync.
 - Authorization is enforced in the backend service layer, not only in the UI.
 
-## Open questions for the design review
+## Resolved decisions
 
-1. Should a Leader be able to complete a task assigned to a Member?
-2. May a task go directly from To Do to Completed, or must it pass through
-   In Progress?
-3. One advisor per project, or several?
+1. A Team Leader may complete any task in their project, including tasks
+   assigned to Members.
+2. Tasks must pass through In Progress; there is no direct To Do -> Completed
+   transition.
+3. A project may have several advisors; only the Team Leader adds or removes
+   them.

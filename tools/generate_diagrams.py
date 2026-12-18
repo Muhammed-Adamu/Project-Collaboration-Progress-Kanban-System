@@ -145,16 +145,26 @@ def use_case():
 def er_diagram():
     entities = [
         ("users", "users\n----------\nid (PK)\nusername\npassword_hash\nreal_name\nemail\ncreated_at", 40, 90, 220, 230),
-        ("projects", "projects\n----------\nid (PK)\nname\ndescription\nleader_id (FK)\nadvisor_id (FK)\nstatus\ncreated_at", 500, 70, 250, 240),
+        ("projects", "projects\n----------\nid (PK)\nname\ndescription\nleader_id (FK)\nstatus\ncreated_at", 500, 70, 250, 240),
         ("members", "project_members\n----------\nid (PK)\nproject_id (FK)\nuser_id (FK)\nproject_role\njoined_at\nUNIQUE(project, user)", 250, 500, 250, 210),
         ("tasks", "tasks\n----------\nid (PK)\nproject_id (FK)\ntitle\ndescription\nassignee_id (FK)\ncreator_id (FK)\nstart_date\ndue_date\nstatus\ncompleted_at\ncreated_at\nupdated_at", 560, 460, 250, 300),
         ("documents", "project_documents\n----------\nid (PK)\nproject_id (FK)\nuploader_id (FK)\nfile_name\nfile_path\nfile_size\ncategory\nuploaded_at", 40, 520, 230, 240),
         ("feedback", "advisor_feedback\n----------\nid (PK)\nproject_id (FK)\nadvisor_id (FK)\ncontent\ncreated_at", 890, 520, 240, 180),
     ]
     cells = [vertex(eid, label, x, y, w, h, ENTITY) for eid, label, x, y, w, h in entities]
+    cells.append(
+        vertex(
+            "note",
+            "Advisor = project_members row\nwith project_role = ADVISOR\n(one or more, added by the leader)",
+            250,
+            340,
+            300,
+            110,
+            NOTE,
+        )
+    )
     rels = [
         ("r1", "users", "projects", "leads 1..*"),
-        ("r2", "users", "projects", "advises 0..*"),
         ("r3", "projects", "members", "1..*"),
         ("r4", "users", "members", "1..*"),
         ("r5", "projects", "tasks", "1..*"),
