@@ -1,0 +1,19 @@
+# AI Usage Log
+
+This log is maintained throughout the project. It records which AI tools
+assisted, what they produced, any defects found and how those were verified.
+
+## Tools used
+
+- **Codex:** implementation, project scaffolding, testing and debugging.
+- **ChatGPT:** architecture direction, requirements review, milestone planning.
+- **DeepSeek:** independent design review and plan comparison.
+
+## Milestone 1
+
+| Module | AI assistance | Defects found / notes | Verification |
+| --- | --- | --- | --- |
+| Project scaffolding | Codex generated backend/frontend skeletons | None yet | Static review; builds pending on user machine |
+| Design planning | ChatGPT and DeepSeek proposed schema, roles, state machine | Plans disagreed on JWT vs sessions; sessions chosen | Reviewed against rubric and topic bank |
+
+Items marked "pending" are filled in once local builds and tests run.
