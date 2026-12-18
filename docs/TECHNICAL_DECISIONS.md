@@ -36,3 +36,5 @@ after the ER design review.
 - CSRF handling for session-based auth.
 - File storage directory layout and size/type validation rules.
 - Exact task state-transition permissions.
+- Deployment target (Railway is a candidate); revisit once the build is
+  feature-complete and a public MySQL instance is available.
