@@ -43,6 +43,8 @@
       <el-header class="topbar">
         <div class="topbar-title">Workspace</div>
         <div class="topbar-actions">
+          <span v-if="auth.user" class="user-name">{{ auth.user.realName }}</span>
+          <el-button v-if="auth.user" size="small" @click="signOut">Sign out</el-button>
           <el-tag :type="statusTagType" effect="light" round>
             Backend: {{ backendStatus }}
           </el-tag>
@@ -58,9 +60,13 @@
 <script setup>
 import { computed } from 'vue'
 import { Grid, Folder, List, Document, DataAnalysis, Setting } from '@element-plus/icons-vue'
+import { useRouter } from 'vue-router'
 import { useAppStore } from '@/stores/app'
+import { useAuthStore } from '@/stores/auth'
 
 const appStore = useAppStore()
+const auth = useAuthStore()
+const router = useRouter()
 
 const backendStatus = computed(() => appStore.backendStatus)
 const statusTagType = computed(() => {
@@ -68,6 +74,11 @@ const statusTagType = computed(() => {
   if (appStore.backendStatus === 'offline') return 'danger'
   return 'info'
 })
+
+async function signOut() {
+  await auth.logout()
+  router.push({ name: 'login' })
+}
 </script>
 
 <style scoped>
@@ -123,6 +134,17 @@ const statusTagType = computed(() => {
 .topbar-title {
   font-weight: 600;
   color: #303133;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.user-name {
+  color: #606266;
+  font-size: 14px;
 }
 
 .content {

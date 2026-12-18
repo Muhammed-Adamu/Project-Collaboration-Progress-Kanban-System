@@ -1,7 +1,7 @@
 <template>
   <div>
     <section class="welcome">
-      <h1>Welcome back</h1>
+      <h1>Welcome back{{ auth.user ? ', ' + auth.user.realName : '' }}</h1>
       <p>
         This is the Milestone 1 dashboard shell. Projects, tasks and charts are
         placeholders and will be wired to real data in later milestones.
@@ -32,8 +32,10 @@
 <script setup>
 import { computed, onMounted, ref } from 'vue'
 import { useAppStore } from '@/stores/app'
+import { useAuthStore } from '@/stores/auth'
 
 const appStore = useAppStore()
+const auth = useAuthStore()
 const checking = ref(false)
 
 const statCards = computed(() => [
