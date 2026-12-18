@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" agent="Codex" version="24.0.0">
+<diagram id="04_task_state_machine" name="04 Task State Machine">
+<mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="900" pageHeight="620" math="0" shadow="0">
+<root>
+<mxCell id="0" />
+<mxCell id="1" parent="0" />
+<mxCell id="todo" value="To Do" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1"><mxGeometry x="60" y="180" width="180" height="90" as="geometry" /></mxCell>
+<mxCell id="doing" value="In Progress" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1"><mxGeometry x="340" y="180" width="180" height="90" as="geometry" /></mxCell>
+<mxCell id="done" value="Completed" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1"><mxGeometry x="620" y="180" width="180" height="90" as="geometry" /></mxCell>
+<mxCell id="overdue" value="Overdue (derived)&#10;status != COMPLETED&#10;AND due_date &lt; now()" style="shape=note;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;size=16;" vertex="1" parent="1"><mxGeometry x="300" y="420" width="320" height="110" as="geometry" /></mxCell>
+<mxCell id="s1" value="start" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="todo" target="doing"><mxGeometry relative="1" as="geometry" /></mxCell>
+<mxCell id="s2" value="complete" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="doing" target="done"><mxGeometry relative="1" as="geometry" /></mxCell>
+<mxCell id="s3" value="reopen (optional)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;dashed=1;" edge="1" parent="1" source="done" target="doing"><mxGeometry relative="1" as="geometry" /></mxCell>
+<mxCell id="s4" value="flags" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;dashed=1;endArrow=none;" edge="1" parent="1" source="overdue" target="todo"><mxGeometry relative="1" as="geometry" /></mxCell>
+<mxCell id="s5" value="flags" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;dashed=1;endArrow=none;" edge="1" parent="1" source="overdue" target="doing"><mxGeometry relative="1" as="geometry" /></mxCell>
+</root>
+</mxGraphModel>
+</diagram>
+</mxfile>
