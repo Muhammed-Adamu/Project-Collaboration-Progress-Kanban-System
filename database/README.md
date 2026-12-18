@@ -2,17 +2,18 @@
 
 The application uses MySQL 8 and a single database named `kanban_system`.
 
-## 1. Create the database
+## 1. Create the database and schema
 
 Open MySQL Workbench, connect to your local MySQL instance, and run
-`init.sql`. Alternatively, from a terminal:
+`init.sql`, then `schema.sql`. Alternatively, from a terminal:
 
 ```powershell
-Get-Content init.sql | & 'C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe' -u root -p
+Get-Content init.sql, schema.sql | & 'C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe' -u root -p
 ```
 
-Milestone 1 intentionally creates only the database. Business tables are
-added in Milestone 2 once the ER design is approved.
+`init.sql` creates the `kanban_system` database. `schema.sql` currently
+creates the `users` table; the remaining business tables are added as their
+entities are implemented in later milestones.
 
 ## 2. Configure the backend connection
 

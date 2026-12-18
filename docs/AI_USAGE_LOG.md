@@ -23,3 +23,10 @@ Items marked "pending" are filled in once local builds and tests run.
 | Module | AI assistance | Defects found / notes | Verification |
 | --- | --- | --- | --- |
 | Draw.io diagrams | Codex generated the six `.drawio` files from the agreed design | Layouts need a visual pass in draw.io | XML validated; visual review pending |
+
+## Milestone 3
+
+| Module | AI assistance | Defects found / notes | Verification |
+| --- | --- | --- | --- |
+| Authentication backend | Codex generated Spring Security config, auth endpoints, entity and seeder | None yet | Static review; local build pending |
+| Authentication frontend | Codex generated login/register views, auth store and router guard | None yet | JavaScript syntax checked; visual check pending |

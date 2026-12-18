@@ -6,9 +6,8 @@ tracking, document archiving and faculty advisor feedback.
 
 ## Current status
 
-Milestone 1 (project foundation) is in progress. The backend and frontend
-skeletons exist, but no authentication or business features are implemented
-yet.
+Milestone 3 (authentication) is in progress. Registration, login, logout and
+the current-user endpoint are implemented; project and task features follow.
 
 ## Technology stack
 
@@ -37,7 +36,8 @@ docs/      Project specification and engineering records
 
 ### 1. Database
 
-Create the database by running `database/init.sql` (see `database/README.md`).
+Create the database and the `users` table by running `database/init.sql` and
+`database/schema.sql` (see `database/README.md`).
 
 ### 2. Backend
 
@@ -68,6 +68,19 @@ connection status.
 cd backend
 mvn test
 ```
+
+## Sample accounts
+
+Seeded automatically on first backend startup:
+
+| Role | Username | Password |
+| --- | --- | --- |
+| Team Leader | `leader` | `Leader123` |
+| Member | `member` | `Member123` |
+| Faculty Advisor | `advisor` | `Advisor123` |
+
+Passwords are hashed with BCrypt at runtime, so no plaintext or static hash
+is stored in SQL.
 
 ## Troubleshooting
 

@@ -48,3 +48,28 @@ Review the foundation, run the builds locally, then Milestone 2 (design).
 
 Visual review of the diagrams in draw.io, then answer the three open design
 questions before finalizing the schema.
+
+## 2026-12-18 — Milestone 3: Authentication
+
+**Work completed**
+
+- Added Spring Security with session-based authentication.
+- Implemented `users` entity, repository and the `users` table in
+  `database/schema.sql`.
+- Added register, login, logout and current-user (`/api/auth/me`) endpoints.
+- Added duplicate username/email and invalid-credential error handling.
+- Added a startup seeder for three sample accounts (leader, member, advisor).
+- Built login and register views with a Pinia auth store and router guard.
+- Made the Axios client session-aware (`withCredentials`) and wired logout
+  into the dashboard shell.
+
+**Tests performed**
+
+- Static validation only (XML, JSON, JavaScript syntax). The Maven and npm
+  builds must be run on the user machine because the agent sandbox has no
+  network access to Maven Central or the npm registry.
+
+**Next step**
+
+Run the backend and frontend locally, sign in as each sample account, then
+proceed to projects and membership.

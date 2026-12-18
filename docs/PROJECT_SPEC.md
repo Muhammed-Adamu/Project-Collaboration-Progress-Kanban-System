@@ -44,9 +44,10 @@ notifications, Gantt charts.
 
 ## Status
 
-Milestone 1 foundation complete (backend skeleton, frontend shell, database
-creation script, documentation, initial Git history). Authentication and
-business features follow in later milestones.
+Milestone 1 foundation and Milestone 2 design package are complete.
+Milestone 3 (authentication) is in progress: registration, login, logout and
+the current-user endpoint are implemented with Spring Security sessions.
+Project and task features follow.
 
 ## Pending decisions
 
