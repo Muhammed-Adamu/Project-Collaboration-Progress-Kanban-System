@@ -4,6 +4,8 @@
 -- advisor_feedback) are added in later milestones after their entities
 -- are implemented.
 
+USE kanban_system;
+
 CREATE TABLE IF NOT EXISTS users (
   id BIGINT AUTO_INCREMENT PRIMARY KEY,
   username VARCHAR(50) NOT NULL UNIQUE,
