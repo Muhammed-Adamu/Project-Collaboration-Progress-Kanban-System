@@ -16,7 +16,7 @@
           <el-icon><Grid /></el-icon>
           <span>Dashboard</span>
         </el-menu-item>
-        <el-menu-item index="/projects" disabled>
+        <el-menu-item index="/projects">
           <el-icon><Folder /></el-icon>
           <span>My Projects</span>
         </el-menu-item>

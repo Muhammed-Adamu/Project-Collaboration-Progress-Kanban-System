@@ -28,6 +28,18 @@ const routes = [
         meta: { title: "Dashboard" }
       },
       {
+        path: "projects",
+        name: "projects",
+        component: () => import("@/views/ProjectsView.vue"),
+        meta: { title: "My Projects" }
+      },
+      {
+        path: "projects/:id",
+        name: "project-detail",
+        component: () => import("@/views/ProjectDetailView.vue"),
+        meta: { title: "Project" }
+      },
+      {
         path: "profile",
         name: "profile",
         component: () => import("@/views/ProfileView.vue"),
