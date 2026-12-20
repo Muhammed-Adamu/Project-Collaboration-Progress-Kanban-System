@@ -1,7 +1,7 @@
-import { defineStore } from 'pinia'
-import * as authApi from '@/services/auth'
+import { defineStore } from "pinia"
+import * as authApi from "@/services/auth"
 
-export const useAuthStore = defineStore('auth', {
+export const useAuthStore = defineStore("auth", {
   state: () => ({
     user: null,
     initialized: false
@@ -33,6 +33,14 @@ export const useAuthStore = defineStore('auth', {
       } finally {
         this.user = null
       }
+    },
+    async updateProfile(payload) {
+      const user = await authApi.updateProfile(payload)
+      this.user = user
+      return user
+    },
+    async changePassword(payload) {
+      await authApi.changePassword(payload)
     }
   }
 })

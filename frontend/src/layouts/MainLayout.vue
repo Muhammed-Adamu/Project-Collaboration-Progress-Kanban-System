@@ -32,9 +32,9 @@
           <el-icon><DataAnalysis /></el-icon>
           <span>Reports</span>
         </el-menu-item>
-        <el-menu-item index="/settings" disabled>
-          <el-icon><Setting /></el-icon>
-          <span>Settings</span>
+        <el-menu-item index="/profile">
+          <el-icon><User /></el-icon>
+          <span>Profile</span>
         </el-menu-item>
       </el-menu>
     </el-aside>
@@ -59,7 +59,7 @@
 
 <script setup>
 import { computed } from 'vue'
-import { Grid, Folder, List, Document, DataAnalysis, Setting } from '@element-plus/icons-vue'
+import { Grid, Folder, List, Document, DataAnalysis, User } from '@element-plus/icons-vue'
 import { useRouter } from 'vue-router'
 import { useAppStore } from '@/stores/app'
 import { useAuthStore } from '@/stores/auth'

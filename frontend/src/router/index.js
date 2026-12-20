@@ -1,31 +1,37 @@
-import { createRouter, createWebHistory } from 'vue-router'
-import MainLayout from '@/layouts/MainLayout.vue'
-import { pinia } from '@/stores'
-import { useAuthStore } from '@/stores/auth'
+import { createRouter, createWebHistory } from "vue-router"
+import MainLayout from "@/layouts/MainLayout.vue"
+import { pinia } from "@/stores"
+import { useAuthStore } from "@/stores/auth"
 
 const routes = [
   {
-    path: '/login',
-    name: 'login',
-    component: () => import('@/views/LoginView.vue'),
-    meta: { guestOnly: true, title: 'Sign in' }
+    path: "/login",
+    name: "login",
+    component: () => import("@/views/LoginView.vue"),
+    meta: { guestOnly: true, title: "Sign in" }
   },
   {
-    path: '/register',
-    name: 'register',
-    component: () => import('@/views/RegisterView.vue'),
-    meta: { guestOnly: true, title: 'Register' }
+    path: "/register",
+    name: "register",
+    component: () => import("@/views/RegisterView.vue"),
+    meta: { guestOnly: true, title: "Register" }
   },
   {
-    path: '/',
+    path: "/",
     component: MainLayout,
     meta: { requiresAuth: true },
     children: [
       {
-        path: '',
-        name: 'dashboard',
-        component: () => import('@/views/DashboardView.vue'),
-        meta: { title: 'Dashboard' }
+        path: "",
+        name: "dashboard",
+        component: () => import("@/views/DashboardView.vue"),
+        meta: { title: "Dashboard" }
+      },
+      {
+        path: "profile",
+        name: "profile",
+        component: () => import("@/views/ProfileView.vue"),
+        meta: { title: "Profile" }
       }
     ]
   }
@@ -42,10 +48,10 @@ router.beforeEach(async (to) => {
     await auth.fetchMe()
   }
   if (to.meta.requiresAuth && !auth.isAuthenticated) {
-    return { name: 'login', query: { redirect: to.fullPath } }
+    return { name: "login", query: { redirect: to.fullPath } }
   }
   if (to.meta.guestOnly && auth.isAuthenticated) {
-    return { name: 'dashboard' }
+    return { name: "dashboard" }
   }
 })
 
