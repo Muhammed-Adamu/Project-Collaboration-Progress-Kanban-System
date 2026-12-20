@@ -73,3 +73,11 @@ questions before finalizing the schema.
 
 Run the backend and frontend locally, sign in as each sample account, then
 proceed to projects and membership.
+
+## 2026-12-20 - Milestone 4: Projects and membership
+
+- Added Project and ProjectMember entities with a per-project role enum.
+- Added projects and project_members tables to schema.sql.
+- Added project CRUD and member management endpoints with leader-only permission checks.
+- Added a user-list endpoint for the add-member picker.
+- Built the projects list and project detail pages with member management.

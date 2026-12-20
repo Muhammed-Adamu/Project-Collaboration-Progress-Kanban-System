@@ -30,3 +30,10 @@ Items marked "pending" are filled in once local builds and tests run.
 | --- | --- | --- | --- |
 | Authentication backend | Codex generated Spring Security config, auth endpoints, entity and seeder | None yet | Static review; local build pending |
 | Authentication frontend | Codex generated login/register views, auth store and router guard | None yet | JavaScript syntax checked; visual check pending |
+
+
+## Milestone 4
+
+| Module | AI assistance | Defects found / notes | Verification |
+| --- | --- | --- | --- |
+| Projects and membership | Codex generated entities, repositories, permission checks, controllers and Vue views | None yet | JavaScript syntax checked; Java reviewed; local build pending |
