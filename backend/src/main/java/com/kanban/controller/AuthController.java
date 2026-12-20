@@ -1,7 +1,9 @@
 package com.kanban.controller;
 
+import com.kanban.dto.ChangePasswordRequest;
 import com.kanban.dto.LoginRequest;
 import com.kanban.dto.RegisterRequest;
+import com.kanban.dto.UpdateProfileRequest;
 import com.kanban.dto.UserResponse;
 import com.kanban.entity.User;
 import com.kanban.repository.UserRepository;
@@ -20,6 +22,7 @@ import org.springframework.security.web.context.HttpSessionSecurityContextReposi
 import org.springframework.security.web.context.SecurityContextRepository;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -65,7 +68,23 @@ public class AuthController {
 
     @GetMapping("/me")
     public UserResponse me(Authentication authentication) {
-        User user = userRepository.findByUsername(authentication.getName()).orElseThrow();
-        return authService.toResponse(user);
+        return authService.toResponse(currentUser(authentication));
+    }
+
+    @PutMapping("/me")
+    public UserResponse updateProfile(@Valid @RequestBody UpdateProfileRequest request,
+                                      Authentication authentication) {
+        return authService.updateProfile(currentUser(authentication), request);
+    }
+
+    @PutMapping("/password")
+    public ResponseEntity<Void> changePassword(@Valid @RequestBody ChangePasswordRequest request,
+                                               Authentication authentication) {
+        authService.changePassword(currentUser(authentication), request);
+        return ResponseEntity.noContent().build();
+    }
+
+    private User currentUser(Authentication authentication) {
+        return userRepository.findByUsername(authentication.getName()).orElseThrow();
     }
 }
