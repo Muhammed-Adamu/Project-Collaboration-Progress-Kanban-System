@@ -37,3 +37,10 @@ Items marked "pending" are filled in once local builds and tests run.
 | Module | AI assistance | Defects found / notes | Verification |
 | --- | --- | --- | --- |
 | Projects and membership | Codex generated entities, repositories, permission checks, controllers and Vue views | None yet | JavaScript syntax checked; Java reviewed; local build pending |
+
+
+## Milestone 5
+
+| Module | AI assistance | Defects found / notes | Verification |
+| --- | --- | --- | --- |
+| Tasks and Kanban | Codex generated task entity, service permission checks, controller and board component | None yet | JavaScript syntax checked; Java reviewed; local build pending |

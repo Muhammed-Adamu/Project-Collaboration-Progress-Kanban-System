@@ -81,3 +81,10 @@ proceed to projects and membership.
 - Added project CRUD and member management endpoints with leader-only permission checks.
 - Added a user-list endpoint for the add-member picker.
 - Built the projects list and project detail pages with member management.
+
+## 2026-12-20 - Milestone 5: Tasks and Kanban
+
+- Added Task entity, TaskStatus enum and the tasks table.
+- Added task create/list/status/delete endpoints with role checks.
+- Overdue is derived in the service, not stored.
+- Built a three-column Kanban board with a create-task dialog.
