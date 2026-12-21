@@ -9,47 +9,51 @@
         <div class="meta">
           <el-tag>Leader: {{ project.leaderName }}</el-tag>
           <el-tag type="info">{{ project.memberCount }} members</el-tag>
-        </div>
-        <div class="actions">
           <el-button v-if="isLeader" size="small" @click="openEdit">Edit</el-button>
           <el-button v-if="isLeader" size="small" type="danger" text @click="trashProject">Delete</el-button>
         </div>
       </div>
     </el-card>
 
-    <el-card shadow="never" class="section-card">
-      <template #header><span>Board</span></template>
-      <kanban-board :project-id="projectId" :leader-id="project.leaderId" />
-    </el-card>
+    <el-tabs v-model="activeTab">
+      <el-tab-pane label="Board" name="board">
+        <kanban-board :project-id="projectId" :leader-id="project.leaderId" />
+      </el-tab-pane>
 
-    <el-card shadow="never" class="section-card">
-      <template #header>
-        <div class="card-head">
-          <span>Members</span>
+      <el-tab-pane label="Members" name="members">
+        <div class="tab-head">
+          <span class="muted">Manage who can access this project.</span>
           <el-button v-if="isLeader" type="primary" size="small" @click="openAdd">Add member</el-button>
         </div>
-      </template>
+        <el-table :data="members" v-loading="loading">
+          <el-table-column prop="realName" label="Name" />
+          <el-table-column prop="username" label="Username" />
+          <el-table-column label="Role" width="190">
+            <template #default="{ row }">
+              <el-select v-if="isLeader" :model-value="row.role" size="small" @change="(val) => changeRole(row, val)">
+                <el-option label="Leader" value="LEADER" />
+                <el-option label="Member" value="MEMBER" />
+                <el-option label="Advisor" value="ADVISOR" />
+              </el-select>
+              <el-tag v-else>{{ row.role }}</el-tag>
+            </template>
+          </el-table-column>
+          <el-table-column width="110">
+            <template #default="{ row }">
+              <el-button v-if="isLeader && row.userId !== project.leaderId" size="small" type="danger" text @click="remove(row)">Remove</el-button>
+            </template>
+          </el-table-column>
+        </el-table>
+      </el-tab-pane>
 
-      <el-table :data="members" v-loading="loading">
-        <el-table-column prop="realName" label="Name" />
-        <el-table-column prop="username" label="Username" />
-        <el-table-column label="Role" width="190">
-          <template #default="{ row }">
-            <el-select v-if="isLeader" :model-value="row.role" size="small" @change="(val) => changeRole(row, val)">
-              <el-option label="Leader" value="LEADER" />
-              <el-option label="Member" value="MEMBER" />
-              <el-option label="Advisor" value="ADVISOR" />
-            </el-select>
-            <el-tag v-else>{{ row.role }}</el-tag>
-          </template>
-        </el-table-column>
-        <el-table-column width="110">
-          <template #default="{ row }">
-            <el-button v-if="isLeader && row.userId !== project.leaderId" size="small" type="danger" text @click="remove(row)">Remove</el-button>
-          </template>
-        </el-table-column>
-      </el-table>
-    </el-card>
+      <el-tab-pane label="Documents" name="documents">
+        <documents-panel :project-id="projectId" :leader-id="project.leaderId" />
+      </el-tab-pane>
+
+      <el-tab-pane label="Feedback" name="feedback">
+        <feedback-panel :project-id="projectId" :leader-id="project.leaderId" />
+      </el-tab-pane>
+    </el-tabs>
 
     <el-dialog v-model="addVisible" title="Add member" width="420px">
       <el-form label-position="top">
@@ -96,6 +100,8 @@ import { getProject, listMembers, addMember, updateMemberRole, removeMember, upd
 import { listUsers } from "@/services/users"
 import { useAuthStore } from "@/stores/auth"
 import KanbanBoard from "@/components/KanbanBoard.vue"
+import DocumentsPanel from "@/components/DocumentsPanel.vue"
+import FeedbackPanel from "@/components/FeedbackPanel.vue"
 
 const route = useRoute()
 const router = useRouter()
@@ -107,6 +113,7 @@ const members = ref([])
 const users = ref([])
 const loading = ref(false)
 const saving = ref(false)
+const activeTab = ref("board")
 const addVisible = ref(false)
 const newMember = reactive({ userId: null, role: "MEMBER" })
 const editVisible = ref(false)
@@ -208,6 +215,7 @@ onMounted(load)
 <style scoped>
 .section-card { margin-bottom: 20px; }
 .project-head { display: flex; justify-content: space-between; align-items: flex-start; }
+.meta { display: flex; align-items: center; gap: 8px; }
+.tab-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
 .muted { color: #909399; }
-.card-head { display: flex; justify-content: space-between; align-items: center; }
 </style>
