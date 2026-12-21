@@ -44,3 +44,10 @@ Items marked "pending" are filled in once local builds and tests run.
 | Module | AI assistance | Defects found / notes | Verification |
 | --- | --- | --- | --- |
 | Tasks and Kanban | Codex generated task entity, service permission checks, controller and board component | None yet | JavaScript syntax checked; Java reviewed; local build pending |
+
+
+## Project enhancements
+
+| Module | AI assistance | Defects found / notes | Verification |
+| --- | --- | --- | --- |
+| Soft delete, project edit, progress bar | Codex generated backend endpoints and Vue changes | A stray character was accidentally written to a test file and was removed | JavaScript syntax checked; scan for stray characters clean |

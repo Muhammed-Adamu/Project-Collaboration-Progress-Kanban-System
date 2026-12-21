@@ -88,3 +88,9 @@ proceed to projects and membership.
 - Added task create/list/status/delete endpoints with role checks.
 - Overdue is derived in the service, not stored.
 - Built a three-column Kanban board with a create-task dialog.
+
+## 2026-12-21 - Project enhancements
+
+- Added soft delete, restore and permanent delete for projects with a trash view.
+- Added project name/description editing.
+- Added a task completion progress bar to the Kanban board.
