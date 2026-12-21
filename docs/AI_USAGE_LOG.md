@@ -51,3 +51,10 @@ Items marked "pending" are filled in once local builds and tests run.
 | Module | AI assistance | Defects found / notes | Verification |
 | --- | --- | --- | --- |
 | Soft delete, project edit, progress bar | Codex generated backend endpoints and Vue changes | A stray character was accidentally written to a test file and was removed | JavaScript syntax checked; scan for stray characters clean |
+
+
+## Milestone 6
+
+| Module | AI assistance | Defects found / notes | Verification |
+| --- | --- | --- | --- |
+| Documents and feedback | Codex generated entities, services, controllers and Vue panels | None yet | JavaScript syntax checked; Java reviewed; local build pending |

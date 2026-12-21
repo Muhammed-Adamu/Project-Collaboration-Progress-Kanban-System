@@ -94,3 +94,9 @@ proceed to projects and membership.
 - Added soft delete, restore and permanent delete for projects with a trash view.
 - Added project name/description editing.
 - Added a task completion progress bar to the Kanban board.
+
+## 2026-12-21 - Milestone 6: Documents and feedback
+
+- Added document upload, download, list and delete with role checks.
+- Added advisor feedback create, list and delete endpoints.
+- Reorganized the project detail page into Board, Members, Documents and Feedback tabs.
