@@ -14,6 +14,11 @@
     </el-card>
 
     <el-card shadow="never" class="section-card">
+      <template #header><span>Board</span></template>
+      <kanban-board :project-id="projectId" :leader-id="project.leaderId" />
+    </el-card>
+
+    <el-card shadow="never" class="section-card">
       <template #header>
         <div class="card-head">
           <span>Members</span>
@@ -71,6 +76,7 @@ import { ElMessage } from "element-plus"
 import { getProject, listMembers, addMember, updateMemberRole, removeMember } from "@/services/projects"
 import { listUsers } from "@/services/users"
 import { useAuthStore } from "@/stores/auth"
+import KanbanBoard from "@/components/KanbanBoard.vue"
 
 const route = useRoute()
 const auth = useAuthStore()
