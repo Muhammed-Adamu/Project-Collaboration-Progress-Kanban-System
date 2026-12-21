@@ -15,8 +15,26 @@ export async function createProject(payload) {
   return data
 }
 
+export async function updateProject(id, payload) {
+  const { data } = await http.put(`/projects/${id}`, payload)
+  return data
+}
+
 export async function deleteProject(id) {
   await http.delete(`/projects/${id}`)
+}
+
+export async function listTrash() {
+  const { data } = await http.get(`/projects/trash`)
+  return data
+}
+
+export async function restoreProject(id) {
+  await http.post(`/projects/${id}/restore`)
+}
+
+export async function permanentDeleteProject(id) {
+  await http.delete(`/projects/${id}/permanent`)
 }
 
 export async function listMembers(id) {

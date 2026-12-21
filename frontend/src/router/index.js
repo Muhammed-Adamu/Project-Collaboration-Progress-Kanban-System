@@ -34,6 +34,12 @@ const routes = [
         meta: { title: "My Projects" }
       },
       {
+        path: "projects/trash",
+        name: "project-trash",
+        component: () => import("@/views/TrashView.vue"),
+        meta: { title: "Trash" }
+      },
+      {
         path: "projects/:id",
         name: "project-detail",
         component: () => import("@/views/ProjectDetailView.vue"),

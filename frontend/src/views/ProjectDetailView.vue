@@ -10,6 +10,10 @@
           <el-tag>Leader: {{ project.leaderName }}</el-tag>
           <el-tag type="info">{{ project.memberCount }} members</el-tag>
         </div>
+        <div class="actions">
+          <el-button v-if="isLeader" size="small" @click="openEdit">Edit</el-button>
+          <el-button v-if="isLeader" size="small" type="danger" text @click="trashProject">Delete</el-button>
+        </div>
       </div>
     </el-card>
 
@@ -66,19 +70,35 @@
         <el-button type="primary" :loading="saving" @click="submitAdd">Add</el-button>
       </template>
     </el-dialog>
+
+    <el-dialog v-model="editVisible" title="Edit project" width="480px">
+      <el-form :model="editForm" label-position="top">
+        <el-form-item label="Name">
+          <el-input v-model="editForm.name" />
+        </el-form-item>
+        <el-form-item label="Description">
+          <el-input v-model="editForm.description" type="textarea" :rows="3" />
+        </el-form-item>
+      </el-form>
+      <template #footer>
+        <el-button @click="editVisible = false">Cancel</el-button>
+        <el-button type="primary" :loading="saving" @click="submitEdit">Save</el-button>
+      </template>
+    </el-dialog>
   </div>
 </template>
 
 <script setup>
 import { computed, onMounted, reactive, ref } from "vue"
-import { useRoute } from "vue-router"
-import { ElMessage } from "element-plus"
-import { getProject, listMembers, addMember, updateMemberRole, removeMember } from "@/services/projects"
+import { useRoute, useRouter } from "vue-router"
+import { ElMessage, ElMessageBox } from "element-plus"
+import { getProject, listMembers, addMember, updateMemberRole, removeMember, updateProject, deleteProject } from "@/services/projects"
 import { listUsers } from "@/services/users"
 import { useAuthStore } from "@/stores/auth"
 import KanbanBoard from "@/components/KanbanBoard.vue"
 
 const route = useRoute()
+const router = useRouter()
 const auth = useAuthStore()
 
 const projectId = route.params.id
@@ -89,6 +109,8 @@ const loading = ref(false)
 const saving = ref(false)
 const addVisible = ref(false)
 const newMember = reactive({ userId: null, role: "MEMBER" })
+const editVisible = ref(false)
+const editForm = reactive({ name: "", description: "" })
 
 const isLeader = computed(() => auth.user && project.value && project.value.leaderId === auth.user.id)
 
@@ -142,6 +164,41 @@ async function remove(row) {
     project.value = await getProject(projectId)
   } catch (err) {
     ElMessage.error(err.response?.data?.message || "Could not remove member")
+  }
+}
+
+function openEdit() {
+  editForm.name = project.value.name
+  editForm.description = project.value.description || ""
+  editVisible.value = true
+}
+
+async function submitEdit() {
+  saving.value = true
+  try {
+    await updateProject(projectId, { ...editForm })
+    editVisible.value = false
+    ElMessage.success("Project updated")
+    project.value = await getProject(projectId)
+  } catch (err) {
+    ElMessage.error(err.response?.data?.message || "Could not update project")
+  } finally {
+    saving.value = false
+  }
+}
+
+async function trashProject() {
+  try {
+    await ElMessageBox.confirm("Move this project to the trash?", "Delete project", { type: "warning" })
+  } catch {
+    return
+  }
+  try {
+    await deleteProject(projectId)
+    ElMessage.success("Project moved to trash")
+    router.push("/projects")
+  } catch (err) {
+    ElMessage.error(err.response?.data?.message || "Could not delete project")
   }
 }
 

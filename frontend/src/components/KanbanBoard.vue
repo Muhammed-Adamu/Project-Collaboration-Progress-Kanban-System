@@ -1,6 +1,10 @@
 <template>
   <div>
     <div class="board-head">
+      <div class="progress-wrap">
+        <span class="progress-label">Completed</span>
+        <el-progress :percentage="completion" :stroke-width="12" class="progress-bar" />
+      </div>
       <el-button type="primary" size="small" @click="openCreate">New task</el-button>
     </div>
 
@@ -77,6 +81,12 @@ const columns = computed(() => [
   { status: "COMPLETED", label: "Completed", tasks: tasks.value.filter((t) => t.status === "COMPLETED") }
 ])
 
+const completion = computed(() => {
+  const total = tasks.value.length
+  if (total === 0) return 0
+  return Math.round((tasks.value.filter((t) => t.status === "COMPLETED").length / total) * 100)
+})
+
 function canMove(task, status) {
   if (!auth.user) return false
   const canEdit = isLeader.value || task.assigneeId === auth.user.id
@@ -138,7 +148,10 @@ onMounted(load)
 </script>
 
 <style scoped>
-.board-head { display: flex; justify-content: flex-end; margin-bottom: 12px; }
+.board-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.progress-wrap { display: flex; align-items: center; gap: 10px; flex: 1; max-width: 420px; }
+.progress-label { font-size: 13px; color: #606266; white-space: nowrap; }
+.progress-bar { flex: 1; }
 .board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .board-col { background: #f0f2f5; border-radius: 8px; padding: 12px; min-height: 200px; }
 .col-title { font-weight: 600; margin-bottom: 10px; color: #303133; }
