@@ -60,6 +60,7 @@ public class ProjectService {
                 .map(Project::getId)
                 .toList());
         return projectRepository.findAllById(projectIds).stream()
+                .filter(project -> !project.isDeleted())
                 .map(this::toResponse)
                 .toList();
     }
@@ -71,7 +72,42 @@ public class ProjectService {
     }
 
     @Transactional
-    public void delete(Long projectId, Long userId) {
+    public ProjectResponse update(Long projectId, Long userId, ProjectRequest request) {
+        requireLeader(projectId, userId);
+        Project project = projectRepository.findById(projectId)
+                .orElseThrow(() -> new ProjectNotFoundException("Project not found"));
+        project.setName(request.name());
+        project.setDescription(request.description());
+        projectRepository.save(project);
+        return toResponse(project);
+    }
+
+    @Transactional
+    public void softDelete(Long projectId, Long userId) {
+        requireLeader(projectId, userId);
+        Project project = projectRepository.findById(projectId)
+                .orElseThrow(() -> new ProjectNotFoundException("Project not found"));
+        project.setDeleted(true);
+        projectRepository.save(project);
+    }
+
+    public List<ProjectResponse> listTrash(Long userId) {
+        return projectRepository.findByLeaderIdAndDeletedTrue(userId).stream()
+                .map(this::toResponse)
+                .toList();
+    }
+
+    @Transactional
+    public void restore(Long projectId, Long userId) {
+        requireLeader(projectId, userId);
+        Project project = projectRepository.findById(projectId)
+                .orElseThrow(() -> new ProjectNotFoundException("Project not found"));
+        project.setDeleted(false);
+        projectRepository.save(project);
+    }
+
+    @Transactional
+    public void permanentDelete(Long projectId, Long userId) {
         requireLeader(projectId, userId);
         memberRepository.deleteByProjectId(projectId);
         projectRepository.deleteById(projectId);
@@ -128,6 +164,11 @@ public class ProjectService {
     }
 
     private void requireMembership(Long projectId, Long userId) {
+        Project project = projectRepository.findById(projectId)
+                .orElseThrow(() -> new ProjectNotFoundException("Project not found"));
+        if (project.isDeleted()) {
+            throw new ProjectNotFoundException("Project not found");
+        }
         if (!memberRepository.existsByProjectIdAndUserId(projectId, userId)) {
             throw new ForbiddenException("You are not a member of this project");
         }

@@ -46,14 +46,38 @@ public class ProjectController {
         return projectService.listForUser(currentUserId(authentication));
     }
 
+    @GetMapping("/trash")
+    public List<ProjectResponse> trash(Authentication authentication) {
+        return projectService.listTrash(currentUserId(authentication));
+    }
+
     @GetMapping("/{projectId}")
     public ProjectResponse get(@PathVariable Long projectId, Authentication authentication) {
         return projectService.get(projectId, currentUserId(authentication));
     }
 
+    @PutMapping("/{projectId}")
+    public ProjectResponse update(@PathVariable Long projectId,
+                                  @Valid @RequestBody ProjectRequest request,
+                                  Authentication authentication) {
+        return projectService.update(projectId, currentUserId(authentication), request);
+    }
+
     @DeleteMapping("/{projectId}")
-    public ResponseEntity<Void> delete(@PathVariable Long projectId, Authentication authentication) {
-        projectService.delete(projectId, currentUserId(authentication));
+    public ResponseEntity<Void> softDelete(@PathVariable Long projectId, Authentication authentication) {
+        projectService.softDelete(projectId, currentUserId(authentication));
+        return ResponseEntity.noContent().build();
+    }
+
+    @PostMapping("/{projectId}/restore")
+    public ResponseEntity<Void> restore(@PathVariable Long projectId, Authentication authentication) {
+        projectService.restore(projectId, currentUserId(authentication));
+        return ResponseEntity.noContent().build();
+    }
+
+    @DeleteMapping("/{projectId}/permanent")
+    public ResponseEntity<Void> permanentDelete(@PathVariable Long projectId, Authentication authentication) {
+        projectService.permanentDelete(projectId, currentUserId(authentication));
         return ResponseEntity.noContent().build();
     }
 

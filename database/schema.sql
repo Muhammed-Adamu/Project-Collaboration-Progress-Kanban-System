@@ -20,6 +20,7 @@ CREATE TABLE IF NOT EXISTS projects (
   name VARCHAR(100) NOT NULL,
   description TEXT,
   leader_id BIGINT NOT NULL,
+  deleted TINYINT(1) NOT NULL DEFAULT 0,
   created_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
   CONSTRAINT fk_projects_leader FOREIGN KEY (leader_id) REFERENCES users(id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
