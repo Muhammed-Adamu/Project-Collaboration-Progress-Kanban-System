@@ -55,7 +55,7 @@
       </el-tab-pane>
 
       <el-tab-pane label="Reports" name="reports">
-        <charts-panel :project-id="projectId" />
+        <charts-panel v-if="activeTab === 'reports'" :project-id="projectId" />
       </el-tab-pane>
     </el-tabs>
 
