@@ -100,3 +100,9 @@ proceed to projects and membership.
 - Added document upload, download, list and delete with role checks.
 - Added advisor feedback create, list and delete endpoints.
 - Reorganized the project detail page into Board, Members, Documents and Feedback tabs.
+
+## 2026-12-21 - Milestone 7: Analytics charts
+
+- Added a project stats endpoint for completion rate, status counts and member workload.
+- Added an ECharts Reports tab with gauge, pie and bar charts.
+- Saved the teacher progress report.

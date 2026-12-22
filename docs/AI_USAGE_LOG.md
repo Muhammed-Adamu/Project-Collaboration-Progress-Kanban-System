@@ -58,3 +58,10 @@ Items marked "pending" are filled in once local builds and tests run.
 | Module | AI assistance | Defects found / notes | Verification |
 | --- | --- | --- | --- |
 | Documents and feedback | Codex generated entities, services, controllers and Vue panels | None yet | JavaScript syntax checked; Java reviewed; local build pending |
+
+
+## Milestone 7
+
+| Module | AI assistance | Defects found / notes | Verification |
+| --- | --- | --- | --- |
+| Analytics charts | Codex generated the stats endpoint and ECharts panel | None yet | JavaScript syntax checked; Java reviewed; local build pending |
