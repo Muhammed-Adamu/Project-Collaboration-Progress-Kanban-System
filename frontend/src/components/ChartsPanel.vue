@@ -1,19 +1,19 @@
 <template>
   <el-row :gutter="16">
-    <el-col :xs="24" :md="8">
-      <el-card shadow="never">
+    <el-col :xs="24" :md="12" :lg="8">
+      <el-card shadow="never" class="chart-card">
         <template #header><span>Completion rate</span></template>
         <div ref="gaugeRef" class="chart"></div>
       </el-card>
     </el-col>
-    <el-col :xs="24" :md="8">
-      <el-card shadow="never">
+    <el-col :xs="24" :md="12" :lg="8">
+      <el-card shadow="never" class="chart-card">
         <template #header><span>Status distribution</span></template>
         <div ref="pieRef" class="chart"></div>
       </el-card>
     </el-col>
-    <el-col :xs="24" :md="8">
-      <el-card shadow="never">
+    <el-col :xs="24" :md="12" :lg="8">
+      <el-card shadow="never" class="chart-card">
         <template #header><span>Workload per member</span></template>
         <div ref="barRef" class="chart"></div>
       </el-card>
@@ -43,21 +43,39 @@ async function load() {
   gauge.setOption({
     series: [{
       type: "gauge",
-      progress: { show: true },
+      radius: "90%",
+      center: ["50%", "55%"],
+      startAngle: 210,
+      endAngle: -30,
       min: 0,
       max: 100,
-      detail: { formatter: "{value}%", fontSize: 18 },
-      data: [{ value: stats.completionRate, name: "Complete" }]
+      progress: { show: true, width: 10 },
+      axisLine: { lineStyle: { width: 10 } },
+      axisTick: { show: false },
+      splitLine: { length: 8, lineStyle: { width: 1 } },
+      axisLabel: { distance: 16, fontSize: 10 },
+      pointer: { show: false },
+      detail: {
+        formatter: "{value}%",
+        fontSize: 18,
+        offsetCenter: [0, "70%"],
+        color: "#303133"
+      },
+      data: [{ value: stats.completionRate }]
     }]
   })
   charts.push(gauge)
 
   const pie = echarts.init(pieRef.value)
   pie.setOption({
-    tooltip: { trigger: "item" },
+    tooltip: { trigger: "item", confine: true },
+    legend: { bottom: 0, left: "center", textStyle: { fontSize: 12 } },
     series: [{
       type: "pie",
-      radius: ["40%", "70%"],
+      radius: ["40%", "65%"],
+      center: ["50%", "42%"],
+      avoidLabelOverlap: true,
+      label: { show: false },
       data: [
         { name: "To Do", value: stats.statusCounts.TODO || 0, itemStyle: { color: colors.TODO } },
         { name: "In Progress", value: stats.statusCounts.IN_PROGRESS || 0, itemStyle: { color: colors.IN_PROGRESS } },
@@ -69,13 +87,18 @@ async function load() {
 
   const bar = echarts.init(barRef.value)
   bar.setOption({
-    tooltip: { trigger: "axis" },
-    legend: {},
-    xAxis: { type: "category", data: stats.workload.map((w) => w.userName) },
+    tooltip: { trigger: "axis", confine: true, appendToBody: true },
+    legend: { bottom: 0 },
+    grid: { left: 8, right: 8, top: 24, bottom: 34, containLabel: true },
+    xAxis: {
+      type: "category",
+      data: stats.workload.map((w) => w.userName),
+      axisLabel: { interval: 0, rotate: 30, fontSize: 11 }
+    },
     yAxis: { type: "value", minInterval: 1 },
     series: [
-      { name: "Total", type: "bar", data: stats.workload.map((w) => w.totalTasks) },
-      { name: "Completed", type: "bar", data: stats.workload.map((w) => w.completedTasks) }
+      { name: "Total", type: "bar", barMaxWidth: 28, data: stats.workload.map((w) => w.totalTasks) },
+      { name: "Completed", type: "bar", barMaxWidth: 28, data: stats.workload.map((w) => w.completedTasks) }
     ]
   })
   charts.push(bar)
@@ -98,4 +121,5 @@ onBeforeUnmount(() => {
 
 <style scoped>
 .chart { height: 280px; }
+.chart-card { margin-bottom: 16px; }
 </style>
