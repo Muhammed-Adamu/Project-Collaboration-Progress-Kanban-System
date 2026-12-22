@@ -53,6 +53,10 @@
       <el-tab-pane label="Feedback" name="feedback">
         <feedback-panel :project-id="projectId" :leader-id="project.leaderId" />
       </el-tab-pane>
+
+      <el-tab-pane label="Reports" name="reports">
+        <charts-panel :project-id="projectId" />
+      </el-tab-pane>
     </el-tabs>
 
     <el-dialog v-model="addVisible" title="Add member" width="420px">
@@ -102,6 +106,7 @@ import { useAuthStore } from "@/stores/auth"
 import KanbanBoard from "@/components/KanbanBoard.vue"
 import DocumentsPanel from "@/components/DocumentsPanel.vue"
 import FeedbackPanel from "@/components/FeedbackPanel.vue"
+import ChartsPanel from "@/components/ChartsPanel.vue"
 
 const route = useRoute()
 const router = useRouter()
