@@ -18,3 +18,8 @@ export async function updateTaskStatus(projectId, taskId, status) {
 export async function deleteTask(projectId, taskId) {
   await http.delete(`/projects/${projectId}/tasks/${taskId}`)
 }
+
+export async function listMyTasks() {
+  const { data } = await http.get(`/tasks/me`)
+  return data
+}

@@ -20,17 +20,9 @@
           <el-icon><Folder /></el-icon>
           <span>My Projects</span>
         </el-menu-item>
-        <el-menu-item index="/tasks" disabled>
+        <el-menu-item index="/tasks">
           <el-icon><List /></el-icon>
           <span>My Tasks</span>
-        </el-menu-item>
-        <el-menu-item index="/documents" disabled>
-          <el-icon><Document /></el-icon>
-          <span>Documents</span>
-        </el-menu-item>
-        <el-menu-item index="/reports" disabled>
-          <el-icon><DataAnalysis /></el-icon>
-          <span>Reports</span>
         </el-menu-item>
         <el-menu-item index="/profile">
           <el-icon><User /></el-icon>
@@ -59,7 +51,7 @@
 
 <script setup>
 import { computed } from 'vue'
-import { Grid, Folder, List, Document, DataAnalysis, User } from '@element-plus/icons-vue'
+import { Grid, Folder, List, User } from '@element-plus/icons-vue'
 import { useRouter } from 'vue-router'
 import { useAppStore } from '@/stores/app'
 import { useAuthStore } from '@/stores/auth'

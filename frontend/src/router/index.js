@@ -46,6 +46,12 @@ const routes = [
         meta: { title: "Project" }
       },
       {
+        path: "tasks",
+        name: "my-tasks",
+        component: () => import("@/views/MyTasksView.vue"),
+        meta: { title: "My Tasks" }
+      },
+      {
         path: "profile",
         name: "profile",
         component: () => import("@/views/ProfileView.vue"),
