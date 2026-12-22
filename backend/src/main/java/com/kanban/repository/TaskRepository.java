@@ -11,4 +11,6 @@ public interface TaskRepository extends JpaRepository<Task, Long> {
     List<Task> findByProjectIdOrderByCreatedAtAsc(Long projectId);
 
     long countByProjectIdAndStatus(Long projectId, TaskStatus status);
+
+    List<Task> findByAssigneeIdOrderByDueDateAsc(Long assigneeId);
 }

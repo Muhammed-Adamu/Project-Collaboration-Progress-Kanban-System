@@ -3,8 +3,10 @@ package com.kanban.service;
 import com.kanban.dto.StatusUpdateRequest;
 import com.kanban.dto.TaskRequest;
 import com.kanban.dto.MemberWorkload;
+import com.kanban.dto.MyTaskResponse;
 import com.kanban.dto.ProjectStatsResponse;
 import com.kanban.dto.TaskResponse;
+import com.kanban.entity.Project;
 import com.kanban.entity.ProjectMember;
 import com.kanban.entity.ProjectRole;
 import com.kanban.entity.Task;
@@ -13,6 +15,7 @@ import com.kanban.entity.User;
 import com.kanban.exception.ForbiddenException;
 import com.kanban.exception.ProjectNotFoundException;
 import com.kanban.repository.ProjectMemberRepository;
+import com.kanban.repository.ProjectRepository;
 import com.kanban.repository.TaskRepository;
 import com.kanban.repository.UserRepository;
 import org.springframework.stereotype.Service;
@@ -31,13 +34,16 @@ public class TaskService {
     private final TaskRepository taskRepository;
     private final ProjectMemberRepository memberRepository;
     private final UserRepository userRepository;
+    private final ProjectRepository projectRepository;
 
     public TaskService(TaskRepository taskRepository,
                        ProjectMemberRepository memberRepository,
-                       UserRepository userRepository) {
+                       UserRepository userRepository,
+                       ProjectRepository projectRepository) {
         this.taskRepository = taskRepository;
         this.memberRepository = memberRepository;
         this.userRepository = userRepository;
+        this.projectRepository = projectRepository;
     }
 
     @Transactional
@@ -93,6 +99,27 @@ public class TaskService {
         Task task = taskRepository.findById(taskId)
                 .orElseThrow(() -> new ProjectNotFoundException("Task not found"));
         taskRepository.delete(task);
+    }
+
+    public List<MyTaskResponse> myTasks(Long userId) {
+        return taskRepository.findByAssigneeIdOrderByDueDateAsc(userId).stream()
+                .map(task -> {
+                    String projectName = projectRepository.findById(task.getProjectId())
+                            .map(Project::getName)
+                            .orElse("Unknown");
+                    boolean overdue = task.getStatus() != TaskStatus.COMPLETED
+                            && task.getDueDate().isBefore(LocalDate.now());
+                    return new MyTaskResponse(
+                            task.getId(),
+                            task.getProjectId(),
+                            projectName,
+                            task.getTitle(),
+                            task.getStatus(),
+                            task.getDueDate(),
+                            overdue
+                    );
+                })
+                .toList();
     }
 
     public ProjectStatsResponse stats(Long projectId, Long userId) {
