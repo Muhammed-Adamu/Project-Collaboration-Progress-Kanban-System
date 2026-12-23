@@ -35,15 +35,18 @@ public class TaskService {
     private final ProjectMemberRepository memberRepository;
     private final UserRepository userRepository;
     private final ProjectRepository projectRepository;
+    private final NotificationService notificationService;
 
     public TaskService(TaskRepository taskRepository,
                        ProjectMemberRepository memberRepository,
                        UserRepository userRepository,
-                       ProjectRepository projectRepository) {
+                       ProjectRepository projectRepository,
+                       NotificationService notificationService) {
         this.taskRepository = taskRepository;
         this.memberRepository = memberRepository;
         this.userRepository = userRepository;
         this.projectRepository = projectRepository;
+        this.notificationService = notificationService;
     }
 
     @Transactional
@@ -62,6 +65,9 @@ public class TaskService {
         task.setDueDate(request.dueDate());
         task.setStatus(TaskStatus.TODO);
         taskRepository.save(task);
+        if (!task.getAssigneeId().equals(creatorId)) {
+            notificationService.notify(task.getAssigneeId(), "You were assigned a task: " + task.getTitle(), projectId);
+        }
         return toResponse(task);
     }
 

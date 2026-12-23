@@ -3,12 +3,14 @@ package com.kanban.service;
 import com.kanban.dto.FeedbackRequest;
 import com.kanban.dto.FeedbackResponse;
 import com.kanban.entity.AdvisorFeedback;
+import com.kanban.entity.Project;
 import com.kanban.entity.ProjectMember;
 import com.kanban.entity.ProjectRole;
 import com.kanban.entity.User;
 import com.kanban.exception.ForbiddenException;
 import com.kanban.exception.ProjectNotFoundException;
 import com.kanban.repository.AdvisorFeedbackRepository;
+import com.kanban.repository.ProjectRepository;
 import com.kanban.repository.ProjectMemberRepository;
 import com.kanban.repository.UserRepository;
 import org.springframework.stereotype.Service;
@@ -22,13 +24,19 @@ public class FeedbackService {
     private final AdvisorFeedbackRepository feedbackRepository;
     private final ProjectMemberRepository memberRepository;
     private final UserRepository userRepository;
+    private final ProjectRepository projectRepository;
+    private final NotificationService notificationService;
 
     public FeedbackService(AdvisorFeedbackRepository feedbackRepository,
                            ProjectMemberRepository memberRepository,
-                           UserRepository userRepository) {
+                           UserRepository userRepository,
+                           ProjectRepository projectRepository,
+                           NotificationService notificationService) {
         this.feedbackRepository = feedbackRepository;
         this.memberRepository = memberRepository;
         this.userRepository = userRepository;
+        this.projectRepository = projectRepository;
+        this.notificationService = notificationService;
     }
 
     @Transactional
@@ -39,6 +47,11 @@ public class FeedbackService {
         feedback.setAdvisorId(advisorId);
         feedback.setContent(request.content());
         feedbackRepository.save(feedback);
+        projectRepository.findById(projectId).ifPresent(project -> {
+            if (!project.getLeaderId().equals(advisorId)) {
+                notificationService.notify(project.getLeaderId(), "New advisor feedback in project " + project.getName(), projectId);
+            }
+        });
         return toResponse(feedback);
     }
 
