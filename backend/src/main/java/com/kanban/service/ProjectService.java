@@ -26,13 +26,16 @@ public class ProjectService {
     private final ProjectRepository projectRepository;
     private final ProjectMemberRepository memberRepository;
     private final UserRepository userRepository;
+    private final NotificationService notificationService;
 
     public ProjectService(ProjectRepository projectRepository,
                           ProjectMemberRepository memberRepository,
-                          UserRepository userRepository) {
+                          UserRepository userRepository,
+                          NotificationService notificationService) {
         this.projectRepository = projectRepository;
         this.memberRepository = memberRepository;
         this.userRepository = userRepository;
+        this.notificationService = notificationService;
     }
 
     @Transactional
@@ -131,6 +134,9 @@ public class ProjectService {
         membership.setUserId(request.userId());
         membership.setRole(request.role());
         memberRepository.save(membership);
+        Project project = projectRepository.findById(projectId)
+                .orElseThrow(() -> new ProjectNotFoundException("Project not found"));
+        notificationService.notify(request.userId(), "You were added to project " + project.getName() + " as " + request.role(), projectId);
         return toMemberResponse(membership);
     }
 
@@ -141,6 +147,9 @@ public class ProjectService {
                 .orElseThrow(() -> new ProjectNotFoundException("Member not found"));
         membership.setRole(role);
         memberRepository.save(membership);
+        Project project = projectRepository.findById(projectId)
+                .orElseThrow(() -> new ProjectNotFoundException("Project not found"));
+        notificationService.notify(memberUserId, "Your role in project " + project.getName() + " was changed to " + role, projectId);
         return toMemberResponse(membership);
     }
 
