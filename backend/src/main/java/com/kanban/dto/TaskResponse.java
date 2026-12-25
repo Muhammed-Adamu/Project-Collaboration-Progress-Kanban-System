@@ -1,5 +1,6 @@
 package com.kanban.dto;
 
+import com.kanban.entity.TaskPriority;
 import com.kanban.entity.TaskStatus;
 
 import java.time.Instant;
@@ -15,6 +16,7 @@ public record TaskResponse(
         String assigneeName,
         Long creatorId,
         TaskStatus status,
+        TaskPriority priority,
         LocalDate startDate,
         LocalDate dueDate,
         LocalDateTime completedAt,

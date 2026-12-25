@@ -1,6 +1,8 @@
 package com.kanban.controller;
 
 import com.kanban.dto.StatusUpdateRequest;
+import com.kanban.dto.AssigneeUpdateRequest;
+import com.kanban.dto.TaskActivityResponse;
 import com.kanban.dto.TaskRequest;
 import com.kanban.dto.TaskResponse;
 import com.kanban.entity.User;
@@ -60,6 +62,21 @@ public class TaskController {
                                        Authentication authentication) {
         taskService.delete(projectId, taskId, currentUserId(authentication));
         return ResponseEntity.noContent().build();
+    }
+
+    @PutMapping("/{taskId}/assignee")
+    public TaskResponse reassign(@PathVariable Long projectId,
+                                 @PathVariable Long taskId,
+                                 @Valid @RequestBody AssigneeUpdateRequest request,
+                                 Authentication authentication) {
+        return taskService.reassign(projectId, taskId, currentUserId(authentication), request.assigneeId());
+    }
+
+    @GetMapping("/{taskId}/activities")
+    public List<TaskActivityResponse> activities(@PathVariable Long projectId,
+                                                 @PathVariable Long taskId,
+                                                 Authentication authentication) {
+        return taskService.activities(projectId, taskId, currentUserId(authentication));
     }
 
     private Long currentUserId(Authentication authentication) {

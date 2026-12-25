@@ -5,17 +5,21 @@ import com.kanban.dto.TaskRequest;
 import com.kanban.dto.MemberWorkload;
 import com.kanban.dto.MyTaskResponse;
 import com.kanban.dto.ProjectStatsResponse;
+import com.kanban.dto.TaskActivityResponse;
 import com.kanban.dto.TaskResponse;
 import com.kanban.entity.Project;
 import com.kanban.entity.ProjectMember;
 import com.kanban.entity.ProjectRole;
 import com.kanban.entity.Task;
+import com.kanban.entity.TaskActivity;
+import com.kanban.entity.TaskPriority;
 import com.kanban.entity.TaskStatus;
 import com.kanban.entity.User;
 import com.kanban.exception.ForbiddenException;
 import com.kanban.exception.ProjectNotFoundException;
 import com.kanban.repository.ProjectMemberRepository;
 import com.kanban.repository.ProjectRepository;
+import com.kanban.repository.TaskActivityRepository;
 import com.kanban.repository.TaskRepository;
 import com.kanban.repository.UserRepository;
 import org.springframework.stereotype.Service;
@@ -24,6 +28,8 @@ import org.springframework.transaction.annotation.Transactional;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -36,17 +42,20 @@ public class TaskService {
     private final UserRepository userRepository;
     private final ProjectRepository projectRepository;
     private final NotificationService notificationService;
+    private final TaskActivityRepository taskActivityRepository;
 
     public TaskService(TaskRepository taskRepository,
                        ProjectMemberRepository memberRepository,
                        UserRepository userRepository,
                        ProjectRepository projectRepository,
-                       NotificationService notificationService) {
+                       NotificationService notificationService,
+                       TaskActivityRepository taskActivityRepository) {
         this.taskRepository = taskRepository;
         this.memberRepository = memberRepository;
         this.userRepository = userRepository;
         this.projectRepository = projectRepository;
         this.notificationService = notificationService;
+        this.taskActivityRepository = taskActivityRepository;
     }
 
     @Transactional
@@ -64,7 +73,9 @@ public class TaskService {
         task.setStartDate(request.startDate());
         task.setDueDate(request.dueDate());
         task.setStatus(TaskStatus.TODO);
+        task.setPriority(request.priority() == null ? TaskPriority.MEDIUM : request.priority());
         taskRepository.save(task);
+        log(task.getId(), projectId, creatorId, "CREATED", "", TaskStatus.TODO.name());
         if (!task.getAssigneeId().equals(creatorId)) {
             notificationService.notify(task.getAssigneeId(), "You were assigned a task: " + task.getTitle(), projectId);
         }
@@ -73,7 +84,10 @@ public class TaskService {
 
     public List<TaskResponse> list(Long projectId, Long userId) {
         requireMembership(projectId, userId);
-        return taskRepository.findByProjectIdOrderByCreatedAtAsc(projectId).stream()
+        List<Task> tasks = new ArrayList<>(taskRepository.findByProjectIdOrderByCreatedAtAsc(projectId));
+        tasks.sort(Comparator.comparingInt((Task task) -> priorityRank(task.getPriority()))
+                .thenComparing(Task::getCreatedAt));
+        return tasks.stream()
                 .map(this::toResponse)
                 .toList();
     }
@@ -88,6 +102,7 @@ public class TaskService {
         if (!leader && !assignee) {
             throw new ForbiddenException("Only the assignee or team leader can update this task");
         }
+        TaskStatus oldStatus = task.getStatus();
         task.setStatus(request.status());
         if (request.status() == TaskStatus.COMPLETED) {
             task.setCompletedAt(LocalDateTime.now());
@@ -96,6 +111,7 @@ public class TaskService {
         }
         task.setUpdatedAt(Instant.now());
         taskRepository.save(task);
+        log(task.getId(), projectId, userId, "STATUS_CHANGED", oldStatus.name(), request.status().name());
         return toResponse(task);
     }
 
@@ -169,6 +185,65 @@ public class TaskService {
         return new ProjectStatsResponse(rate, counts, workload);
     }
 
+    @Transactional
+    public TaskResponse reassign(Long projectId, Long taskId, Long actorId, Long newAssigneeId) {
+        requireLeader(projectId, actorId);
+        if (!memberRepository.existsByProjectIdAndUserId(projectId, newAssigneeId)) {
+            throw new IllegalArgumentException("Assignee is not a member of this project");
+        }
+        Task task = taskRepository.findById(taskId)
+                .orElseThrow(() -> new ProjectNotFoundException("Task not found"));
+        String oldName = userName(task.getAssigneeId());
+        String newName = userName(newAssigneeId);
+        task.setAssigneeId(newAssigneeId);
+        task.setUpdatedAt(Instant.now());
+        taskRepository.save(task);
+        log(task.getId(), projectId, actorId, "ASSIGNEE_CHANGED", oldName, newName);
+        return toResponse(task);
+    }
+
+    public List<TaskActivityResponse> activities(Long projectId, Long taskId, Long userId) {
+        requireMembership(projectId, userId);
+        return taskActivityRepository.findByTaskIdOrderByCreatedAtDesc(taskId).stream()
+                .map(this::toActivityResponse)
+                .toList();
+    }
+
+    private TaskActivityResponse toActivityResponse(TaskActivity activity) {
+        return new TaskActivityResponse(
+                activity.getId(),
+                userName(activity.getUserId()),
+                activity.getAction(),
+                activity.getFromValue(),
+                activity.getToValue(),
+                activity.getCreatedAt()
+        );
+    }
+
+    private void log(Long taskId, Long projectId, Long actorId, String action, String fromValue, String toValue) {
+        TaskActivity activity = new TaskActivity();
+        activity.setTaskId(taskId);
+        activity.setProjectId(projectId);
+        activity.setUserId(actorId);
+        activity.setAction(action);
+        activity.setFromValue(fromValue);
+        activity.setToValue(toValue);
+        taskActivityRepository.save(activity);
+    }
+
+    private String userName(Long userId) {
+        return userRepository.findById(userId).map(User::getRealName).orElse("Unknown");
+    }
+
+    private int priorityRank(TaskPriority priority) {
+        if (priority == null) return 1;
+        return switch (priority) {
+            case HIGH -> 0;
+            case MEDIUM -> 1;
+            case LOW -> 2;
+        };
+    }
+
     private boolean isLeader(Long projectId, Long userId) {
         return memberRepository.findByProjectIdAndUserId(projectId, userId)
                 .map(ProjectMember::getRole)
@@ -204,6 +279,7 @@ public class TaskService {
                 assigneeName,
                 task.getCreatorId(),
                 task.getStatus(),
+                task.getPriority(),
                 task.getStartDate(),
                 task.getDueDate(),
                 task.getCompletedAt(),
