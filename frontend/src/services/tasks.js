@@ -23,3 +23,13 @@ export async function listMyTasks() {
   const { data } = await http.get(`/tasks/me`)
   return data
 }
+
+export async function reassignTask(projectId, taskId, assigneeId) {
+  const { data } = await http.put(`/projects/${projectId}/tasks/${taskId}/assignee`, { assigneeId })
+  return data
+}
+
+export async function getTaskActivities(projectId, taskId) {
+  const { data } = await http.get(`/projects/${projectId}/tasks/${taskId}/activities`)
+  return data
+}
